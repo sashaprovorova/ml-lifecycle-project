@@ -1,0 +1,12 @@
+Classify the clothing fit described in the following customer review.
+
+Choose one category:
+- fit
+- small
+- large
+- insufficient_information
+
+Return only the category.
+
+Review:
+{review_text}

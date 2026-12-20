@@ -1,0 +1,4 @@
+{"id":"prompt_01","source_id":41255,"review_text":"Otherwise loved the fit, fabric, and style.","expected_label":"fit","source_label":"fit","case_type":"ordinary","source_kind":"dataset_excerpt"}
+{"id":"prompt_02","source_id":59704,"review_text":"The dress runs large, especially at the bust and waist.","expected_label":"large","source_label":"large","case_type":"ordinary","source_kind":"dataset_excerpt"}
+{"id":"prompt_03","source_id":129191,"review_text":"It ran too small for me to wear it.  If I order it again, I would definitely order a size M.","expected_label":"small","source_label":"small","case_type":"ordinary","source_kind":"dataset_excerpt"}
+{"id":"prompt_04","source_id":9503,"review_text":"Cute and comfortable jacket.  I love wearing this.","expected_label":"insufficient_information","source_label":"fit","case_type":"borderline","source_kind":"dataset_excerpt"}

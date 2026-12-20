@@ -1,0 +1,55 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# virtual environments
+.venv/
+venv/
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# jupyter
+.ipynb_checkpoints/
+
+# macos
+.DS_Store
+
+# ide
+.idea/
+.vscode/
+
+# mlflow
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*
+
+# airflow
+.airflow/
+airflow.db
+airflow.cfg
+airflow-webserver.pid
+
+# logs
+logs/
+*.log
+
+# local model weights
+models/
+*.gguf
+*.safetensors
+
+# raw datasets
+data/raw/
+
+# temporary files
+tmp/
+temp/
