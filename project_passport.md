@@ -186,6 +186,63 @@ Development-набор содержит 12 валидных примеров и 
 - [Baseline — eval_v1](artifacts/qwen_baseline_eval_v1/metrics.json)
 - [Candidate — eval_v1](artifacts/qwen_candidate_eval_v1/metrics.json)
 
+### Дополнительная оптимизация промпта
+
+Разработана вторая версия промпта [candidate_v2.txt](prompts/candidate_v2.txt) со структурированными правилами принятия решения
+
+| Метрика  | Candidate v1 | Candidate v2 |
+| -------- | -----------: | -----------: |
+| Accuracy |       0.8333 |       0.6667 |
+| Macro F1 |       0.8310 |       0.6417 |
+
+Дополнительная детализация инструкций привела к снижению качества классификации. Модель стала чаще предсказывать категорию insufficient_information
+
+Вторая версия промпта отклонена по результатам development-оценки. Для дальнейших экспериментов сохранён candidate v1
+
+[Результаты candidate v2](artifacts/qwen_candidate_v2_dev/metrics.json)
+
+### Исследование влияния размера модели
+
+Дополнительно протестирована модель Llama 3 8B
+(`llama3:latest`, ID: `365c0bd3c000`) с candidate v1
+
+| Метрика                    | Qwen 3B | Llama 8B |
+| -------------------------- | ------: | -------: |
+| Accuracy                   |  0.8333 |   0.5833 |
+| Macro F1                   |  0.8310 |   0.4792 |
+| Среднее время обработки, с |  0.2253 |   2.0603 |
+| Размер модели, ГБ          |     1.9 |      4.7 |
+
+Увеличение размера модели не привело к повышению качества
+классификации на development-наборе
+
+Для дальнейшей реализации выбрана модель Qwen2.5:3b с candidate v1 как наиболее перспективная конфигурация с учетом качества и ресурсных ограничений
+
+[Результаты Llama 8B](artifacts/llama8b_candidate_dev/metrics.json)
+
+### Интеграция MLflow
+
+Версия MLflow: 3.18.2
+
+Tracking server: http://127.0.0.1:5000
+
+Backend store: SQLite (mlflow.db)
+
+Experiment: ml-lifecycle-project, ID: 1
+
+Реализовано автоматическое логирование параметров генерации, метрик качества, версий компонентов и артефактов экспериментов
+
+Проверочный запуск:
+
+- Run: qwen_candidate_mlflow_test
+- Run ID: 91d54c443fc84c6dba8cc38661803d81
+- Macro F1: 0.8310
+- Статус: Finished
+
+[Метаданные проверочного запуска](artifacts/qwen_candidate_mlflow_test/mlflow_run.json)
+
+Проверочный запуск выполнен до фиксации MLflow-интеграции в Git.
+
 ## 7. Pipeline и Airflow
 
 Планируемые этапы:

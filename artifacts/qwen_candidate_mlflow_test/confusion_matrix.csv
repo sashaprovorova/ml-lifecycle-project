@@ -1,0 +1,5 @@
+expected_label,fit,small,large,insufficient_information
+fit,2,0,1,0
+small,0,3,0,0
+large,0,0,2,1
+insufficient_information,0,0,0,3

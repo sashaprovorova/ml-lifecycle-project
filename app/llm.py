@@ -11,7 +11,10 @@ OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "60"))
 TEMPERATURE = float(os.getenv("TEMPERATURE", "0"))
+SEED = 42
+NUM_PREDICT = 32
 LABELS = {"fit", "small", "large", "insufficient_information"}
+
 
 
 def generate(prompt, model=OLLAMA_MODEL):
@@ -23,8 +26,8 @@ def generate(prompt, model=OLLAMA_MODEL):
             "stream": False,
             "options": {
                 "temperature": TEMPERATURE,
-                "seed": 42,
-                "num_predict": 32
+                "seed": SEED,
+                "num_predict": NUM_PREDICT
             }
         },
         timeout=OLLAMA_TIMEOUT
@@ -45,12 +48,12 @@ def load_examples():
         for example in examples)
 
 def build_prompt(review_text, prompt_version):
-    if prompt_version not in {"baseline", "candidate"}:
+    if prompt_version not in {"baseline", "candidate", "candidate_v2"}:
         raise ValueError("Unknown prompt version")
 
     template=(ROOT / f"prompts/{prompt_version}.txt").read_text(encoding="utf-8")
 
-    if prompt_version == "candidate":
+    if prompt_version in {"candidate", "candidate_v2"}:
         return template.format(examples=load_examples(), review_text=review_text)
 
     return template.format(review_text=review_text)

@@ -1,0 +1,7 @@
+{
+    "accuracy": 0.8333333333333334,
+    "macro_f1": 0.830952380952381,
+    "invalid_input_pass_rate": null,
+    "mean_latency_seconds": 0.4968333333333333,
+    "total_cases": 12
+}

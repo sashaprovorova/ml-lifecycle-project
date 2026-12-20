@@ -1,0 +1,13 @@
+id,review_text,case_type,expected_label,predicted_label,correct,latency_seconds
+dev_01,"I normally wear a 6L, but the 4L fit perfectly.",ordinary,fit,fit,True,3.86
+dev_02,"Loved this piece. Great color, flexible fit",ordinary,fit,fit,True,0.198
+dev_03,Runs true to size to slightly large.,borderline,fit,large,False,0.143
+dev_04,"I think you might need cami to wear underneath this jumpsuit. I showed way to much cleavage, it was just baggy in the top.",ordinary,large,insufficient_information,False,0.249
+dev_05,"Fit was large, my usual size wasn't available, went a size down and it was perfect maybe could have even fit into a smaller size.",ordinary,large,large,True,0.197
+dev_06,The bust area was also too big and had structure to it so it stuck out a bit.,borderline,large,large,True,0.143
+dev_07,It was a tight fit for me but still was able to wear it. I would definitely rent again but would get a medium.,ordinary,small,small,True,0.223
+dev_08,felt snug around chest and thighs (you can see some bunching in the photo).,borderline,small,small,True,0.133
+dev_09,"Classy, gorgeous gown! Go up a size from your usual - it's snug, but also meant to be tight.",ordinary,small,small,True,0.202
+dev_10,The material was very comfy and had some stretch which was great for dancing!,borderline,insufficient_information,insufficient_information,True,0.22
+dev_11,Very comfortable and cute!,ordinary,insufficient_information,insufficient_information,True,0.155
+dev_12,The shoulders were too tight but the waist was too loose. I could not decide whether a bigger or smaller size would help.,borderline,insufficient_information,insufficient_information,True,0.239

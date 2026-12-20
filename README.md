@@ -19,7 +19,7 @@
 
 ## Технологии
 
-Python, Ollama, Qwen2.5:3b, Llama3.2:3b, Pandas, Scikit-learn
+Python, Ollama, Qwen2.5:3b, Llama3.2:3b, Llama3:8b, Pandas, Scikit-learn, MLflow
 
 ## Установка
 
@@ -74,6 +74,26 @@ python -m eval.evaluate --dataset eval_v1 --prompt candidate --model qwen2.5:3b 
 Целевой порог Macro F1: 0.75.
 
 Улучшенный промпт повысил качество классификации, однако порог выпуска пока не достигнут
+
+## MLflow
+
+Запуск локального MLflow tracking server:
+
+```bash
+mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlartifacts --workers 1
+```
+
+Интерфейс MLflow: [http://127.0.0.1:5000](http://127.0.0.1:5000).
+
+Для автоматического логирования эксперимента используется флаг `--track`:
+
+```bash
+python -m eval.evaluate --dataset eval_v1 --prompt candidate --model qwen2.5:3b --run-name qwen_candidate_tracked --track
+```
+
+В MLflow сохраняются параметры генерации, метрики, идентификатор модели, Git commit, хеши данных и промптов, а также артефакты оценки
+
+Метаданные запуска дополнительно сохраняются в файле `mlflow_run.json`
 
 ## Документация
 
