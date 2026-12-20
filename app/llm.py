@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 import httpx
 from dotenv import load_dotenv
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
@@ -13,11 +14,11 @@ TEMPERATURE = float(os.getenv("TEMPERATURE", "0"))
 LABELS = {"fit", "small", "large", "insufficient_information"}
 
 
-def generate(prompt):
+def generate(prompt, model=OLLAMA_MODEL):
     response = httpx.post(
         f"{OLLAMA_BASE_URL}/api/generate",
         json={
-            "model": OLLAMA_MODEL,
+            "model": model,
             "prompt": prompt,
             "stream": False,
             "options": {
@@ -32,14 +33,34 @@ def generate(prompt):
     response.raise_for_status()
     return response.json()
 
+def load_examples():
+    path=ROOT / "prompts/examples.jsonl"
 
-def classify_review(review_text):
+    with open(path, encoding="utf-8") as file:
+        examples = [json.loads(line) for line in file if line.strip()]
+
+    return "\n\n".join(
+        f"Review: {example['review_text']}\n"
+        f"Category: {example['expected_label']}"
+        for example in examples)
+
+def build_prompt(review_text, prompt_version):
+    if prompt_version not in {"baseline", "candidate"}:
+        raise ValueError("Unknown prompt version")
+
+    template=(ROOT / f"prompts/{prompt_version}.txt").read_text(encoding="utf-8")
+
+    if prompt_version == "candidate":
+        return template.format(examples=load_examples(), review_text=review_text)
+
+    return template.format(review_text=review_text)
+
+
+def classify_review(review_text, prompt_version="baseline", model=OLLAMA_MODEL):
     if not review_text.strip() or len(review_text) > 2000:
         raise ValueError("Invalid review text")
-
-    template = (ROOT / "prompts/baseline.txt").read_text(encoding="utf-8")
-    prompt = template.format(review_text=review_text)
-    result = generate(prompt)
+    prompt = build_prompt(review_text, prompt_version)
+    result = generate(prompt, model)
     prediction = result["response"].strip().lower()
 
     if prediction not in LABELS:
