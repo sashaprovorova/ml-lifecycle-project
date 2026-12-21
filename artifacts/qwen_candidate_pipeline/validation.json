@@ -1,0 +1,19 @@
+{
+    "run_name": "qwen_candidate_pipeline",
+    "passed": false,
+    "release_status": "blocked",
+    "checks": [
+        {
+            "metric": "macro_f1",
+            "value": 0.5857142857142856,
+            "threshold": 0.75,
+            "passed": false
+        },
+        {
+            "metric": "invalid_input_pass_rate",
+            "value": 1.0,
+            "threshold": 1.0,
+            "passed": true
+        }
+    ]
+}

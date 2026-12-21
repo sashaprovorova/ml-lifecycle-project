@@ -113,6 +113,24 @@ python -m eval.trace_demo
 
 Результаты доступны в разделах Prompts & versions и Traces интерфейса MLflow
 
+## Pipeline и Quality Gate
+
+Запуск автоматизированного pipeline:
+
+```bash
+python -m pipeline.run --dataset eval_v1 --prompt candidate --model qwen2.5:3b --run-name qwen_candidate_pipeline
+```
+
+Pipeline выполняет подготовку данных, оценку качества, валидацию и публикацию конфигурации
+
+Публикация выполняется только при достижении установленных критериев качества
+
+При блокировке выпуска pipeline завершается с кодом 1
+
+Повторный запуск с тем же именем использует существующие результаты оценки после проверки их метаданных
+
+Критерии выпуска: [quality_gate.json](config/quality_gate.json)
+
 ## Документация
 
 - [Паспорт проекта](project_passport.md)

@@ -303,9 +303,64 @@ Trace ID: `tr-862f69aaf993547f0007f1a1bc3eb344`
 
 ## 7. Pipeline и Airflow
 
-Планируемые этапы:
+### Реализация pipeline
+
+Реализован автоматизированный pipeline обработки и оценки
+LLM-конфигурации:
 
 prepare → evaluate → validate → publish
+
+| Этап     | Реализация                          | Назначение                                          |
+| -------- | ----------------------------------- | --------------------------------------------------- |
+| Prepare  | [prepare.py](pipeline/prepare.py)   | Проверка данных и формирование метаданных           |
+| Evaluate | [evaluate.py](eval/evaluate.py)     | Оценка качества и регистрация эксперимента в MLflow |
+| Validate | [validate.py](pipeline/validate.py) | Проверка критериев выпуска                          |
+| Publish  | [publish.py](pipeline/publish.py)   | Публикация одобренной конфигурации                  |
+
+Точка входа: [run.py](pipeline/run.py)
+
+### Quality Gate
+
+Критерии выпуска определены в
+[quality_gate.json](config/quality_gate.json):
+
+- Macro F1 ≥ 0.75
+- Invalid input pass rate = 1.0
+
+При невыполнении хотя бы одного критерия публикация блокируется
+
+### Результаты тестирования pipeline
+
+Эксперимент: qwen_candidate_pipeline
+
+MLflow Run ID: b1cf35c6d9764eaaaf068413463736ad
+
+| Показатель              | Результат |
+| ----------------------- | --------- |
+| Accuracy                | 0.5556    |
+| Macro F1                | 0.5857    |
+| Invalid input pass rate | 1.0000    |
+| Статус выпуска          | Blocked   |
+| Код завершения          | 1         |
+
+В результате выполнения pipeline конфигурация не опубликована, поскольку установленный порог Macro F1 не достигнут
+
+### Идемпотентность
+
+При повторном запуске с тем же идентификатором эксперимента используются ранее подготовленные метаданные и результаты оценки
+
+Повторный inference не выполняется, новый эксперимент в MLflow не создаётся. Решение о блокировке выпуска сохраняется
+
+### Артефакты pipeline
+
+- [Метаданные подготовки](artifacts/prepared/qwen_candidate_pipeline.json)
+- [Метрики качества](artifacts/qwen_candidate_pipeline/metrics.json)
+- [Результаты валидации](artifacts/qwen_candidate_pipeline/validation.json)
+- [Метаданные MLflow](artifacts/qwen_candidate_pipeline/mlflow_run.json)
+
+### Apache Airflow
+
+Интеграция pipeline с Apache Airflow планируется на следующем этапе
 
 ## 8. API, Docker и CI
 
