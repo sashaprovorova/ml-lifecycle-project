@@ -1,0 +1,14 @@
+[
+    {
+        "prompt_version": "baseline",
+        "registry_version": 1,
+        "uri": "prompts:/clothing-fit-classifier/1",
+        "source_run_id": "2218f233b3114084befb9192ffe7f785"
+    },
+    {
+        "prompt_version": "candidate",
+        "registry_version": 2,
+        "uri": "prompts:/clothing-fit-classifier/2",
+        "source_run_id": "22bd99b6660747b49ab5194dbde46dc4"
+    }
+]

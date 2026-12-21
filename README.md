@@ -95,6 +95,24 @@ python -m eval.evaluate --dataset eval_v1 --prompt candidate --model qwen2.5:3b 
 
 Метаданные запуска дополнительно сохраняются в файле `mlflow_run.json`
 
+### Prompt Registry и Tracing
+
+Регистрация версий промптов:
+
+```bash
+python -m eval.register_prompts
+```
+
+Команда регистрации предназначена для первоначального создания версий baseline и candidate в новом MLflow Registry
+
+Демонстрация трассировки:
+
+```bash
+python -m eval.trace_demo
+```
+
+Результаты доступны в разделах Prompts & versions и Traces интерфейса MLflow
+
 ## Документация
 
 - [Паспорт проекта](project_passport.md)
