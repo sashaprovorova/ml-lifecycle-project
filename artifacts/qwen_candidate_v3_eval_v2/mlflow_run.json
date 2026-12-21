@@ -1,0 +1,37 @@
+{
+    "run_id": "6e818fbedeef4d7b81f649e41cc5e2ab",
+    "experiment_id": "1",
+    "run_name": "qwen_candidate_v3_eval_v2",
+    "parameters": {
+        "model": "qwen2.5:3b",
+        "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "prompt_version": "candidate_v3",
+        "dataset": "eval_v2",
+        "temperature": "0.0",
+        "seed": "42",
+        "num_predict": "32",
+        "timeout": "120.0"
+    },
+    "tags": {
+        "mlflow.user": "aleksandraprovorova",
+        "mlflow.source.name": "/Users/aleksandraprovorova/Desktop/masters/hse/lifecycle_ml/ml-lifecycle-project/eval/evaluate.py",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.source.git.commit": "40236dfba083fc02e7b8de0f4bb6e4779371e96e",
+        "mlflow.source.git.branch": "main",
+        "mlflow.runName": "qwen_candidate_v3_eval_v2",
+        "git_commit": "40236dfba083fc02e7b8de0f4bb6e4779371e96e",
+        "git_dirty": "True",
+        "git_source_dirty": "False",
+        "dataset_hash": "912f9f5ae6f85409f6ec630ef4365fdf9be3d7588265a556069506b998c54201",
+        "prompt_hash": "a479ce7eca1f97b9c609a41559aa190c3266fae99af2d1e4edd314f523960fb6",
+        "python_version": "3.11.18",
+        "examples_hash": "25b8940d58d00fa71c4251dba2ab24275607f5577a032ee7fb9556d174a28bd6"
+    },
+    "metrics": {
+        "accuracy": 0.7222222222222222,
+        "macro_f1": 0.7151515151515152,
+        "invalid_input_pass_rate": 1.0,
+        "mean_latency_seconds": 0.3788888888888889,
+        "total_cases": 20.0
+    }
+}

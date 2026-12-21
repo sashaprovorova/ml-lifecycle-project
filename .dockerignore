@@ -1,0 +1,15 @@
+.git/
+.env
+.airflow/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+artifacts/
+mlflow.db
+mlflow.db-*
+mlartifacts/
+mlruns/
+logs/
+.DS_Store

@@ -163,6 +163,57 @@ airflow standalone
 
 Повторный запуск с теми же параметрами использует существующие результаты оценки
 
+## API
+
+Сервис реализован с использованием FastAPI
+
+Доступные маршруты:
+
+- GET /health — проверка доступности сервиса и модели
+- GET /version — информация о версии приложения, модели и промпта
+- POST /predict — классификация текстового отзыва
+
+Локальный запуск:
+
+```bash
+python -m app.main
+```
+
+Интерактивная документация Swagger:
+http://127.0.0.1:8000/docs
+
+Пример запроса:
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{"review_text":"The dress fit me perfectly."}'
+```
+
+Сервис работает в демонстрационном режиме, поскольку установленный порог качества модели не достигнут. Выпуск в production заблокирован
+
+## Docker
+
+Для запуска API в контейнере используется Docker. Ollama и языковая модель запускаются на хостовой машине
+
+Сборка образа:
+
+```bash
+docker build -t clothing-fit-api:0.1.0 .
+```
+
+Запуск контейнера:
+
+```bash
+docker run --rm --name clothing-fit-api -p 127.0.0.1:8000:8000 --env-file .env -e APP_HOST=0.0.0.0 -e OLLAMA_BASE_URL=http://host.docker.internal:11434 clothing-fit-api:0.1.0
+```
+
+Проверка:
+
+```bash
+curl -i http://127.0.0.1:8000/health
+```
+
+Размер Docker-образа: 179 МБ
+
 ## Документация
 
 - [Паспорт проекта](project_passport.md)
