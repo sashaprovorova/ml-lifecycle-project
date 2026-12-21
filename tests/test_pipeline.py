@@ -1,7 +1,8 @@
 import json
 import pytest
 from pipeline import validate, publish
-
+import shutil
+from pipeline import prepare, rollback
 
 @pytest.fixture
 def test_root(tmp_path, monkeypatch):
@@ -77,3 +78,77 @@ def test_blocked_release_keeps_previous_release(test_root):
         publish.publish("test_run")
 
     assert json.loads(active_release.read_text())==previous_release
+
+
+def test_publish_and_rollback(test_root, monkeypatch):
+    monkeypatch.setattr(prepare, "ROOT", test_root)
+    monkeypatch.setattr(rollback, "ROOT", test_root)
+
+    shutil.copytree(
+        "prompts",
+        test_root / "prompts"
+    )
+
+    (test_root / "eval").mkdir()
+
+    shutil.copy(
+        "eval/eval_v2.csv",
+        test_root / "eval/eval_v2.csv"
+    )
+
+    for name, score in [
+        ("test_release_v1", 0.85),
+        ("test_release_v2", 0.90)
+    ]:
+        manifest = prepare.prepare(
+            "eval_v2", "candidate_v3", "qwen2.5:3b", name
+        )
+
+        run_dir = test_root / "artifacts" / name
+        run_dir.mkdir(parents=True)
+
+        metrics = {
+            "macro_f1": score,
+            "invalid_input_pass_rate": 1.0
+        }
+
+        run_info = {
+            "run_id": f"synthetic_{name}",
+            "parameters": {
+                key: manifest[key]
+                for key in ["dataset", "prompt_version", "model"]
+            },
+            "tags": {
+                "git_commit": "synthetic_test",
+                **{
+                    key: manifest.get(key)
+                    for key in [
+                        "dataset_hash",
+                        "prompt_hash",
+                        "examples_hash"
+                    ]
+                }
+            },
+            "metrics": metrics
+        }
+
+        (run_dir / "metrics.json").write_text(json.dumps(metrics))
+        (run_dir / "mlflow_run.json").write_text(json.dumps(run_info))
+
+        assert validate.validate(name) is True
+
+        publish.publish(name)
+
+        publish.publish(name)
+
+    active_path = test_root / "config/active_release.json"
+
+    assert json.loads(active_path.read_text())[
+        "release_version"
+    ] == "test_release_v2"
+
+    rollback.rollback("test_release_v1")
+
+    assert json.loads(active_path.read_text())[
+        "release_version"
+    ] == "test_release_v1"

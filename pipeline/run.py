@@ -74,8 +74,8 @@ def run_pipeline(dataset, prompt_version, model, run_name):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
-    parser.add_argument("--dataset", choices=["eval_v1"], default="eval_v1")
-    parser.add_argument("--prompt", choices=["baseline", "candidate", "candidate_v2"], default="candidate")
+    parser.add_argument("--dataset", choices=["eval_v1", "eval_v2"], default="eval_v2")
+    parser.add_argument("--prompt", choices=["baseline", "candidate", "candidate_v2", "candidate_v3"], default="candidate_v3")
     parser.add_argument("--model", default=OLLAMA_MODEL)
     parser.add_argument("--run-name", required=True)
 

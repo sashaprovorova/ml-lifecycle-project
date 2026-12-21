@@ -16,8 +16,8 @@ def publish(run_name):
     manifest=json.loads((ROOT/"artifacts/prepared"/f"{run_name}.json").read_text(encoding="utf-8"))
     run_info=json.loads((run_dir / "mlflow_run.json").read_text(encoding="utf-8"))
 
-    if manifest["dataset"]!="eval_v1":
-        raise RuntimeError("Publication requires eval_v1 evaluation")
+    if manifest["dataset"] not in {"eval_v1", "eval_v2"}:
+        raise RuntimeError("Publication requires an evaluation dataset")
 
     prepare(manifest["dataset"], manifest["prompt_version"], manifest["model"], run_name)
 

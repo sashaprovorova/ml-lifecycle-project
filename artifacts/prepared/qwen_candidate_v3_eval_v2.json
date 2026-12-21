@@ -1,0 +1,19 @@
+{
+    "dataset": "eval_v2",
+    "dataset_hash": "912f9f5ae6f85409f6ec630ef4365fdf9be3d7588265a556069506b998c54201",
+    "prompt_version": "candidate_v3",
+    "prompt_hash": "a479ce7eca1f97b9c609a41559aa190c3266fae99af2d1e4edd314f523960fb6",
+    "model": "qwen2.5:3b",
+    "quality_gate_hash": "30a993b4133c5ef515aebe61290b0af4674909eee1d584d7d945f6ec96578e77",
+    "total_cases": 20,
+    "valid_cases": 18,
+    "invalid_cases": 2,
+    "label_distribution": {
+        "fit": 5,
+        "small": 5,
+        "large": 5,
+        "insufficient_information": 3,
+        "invalid_input": 2
+    },
+    "examples_hash": "25b8940d58d00fa71c4251dba2ab24275607f5577a032ee7fb9556d174a28bd6"
+}

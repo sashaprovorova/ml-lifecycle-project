@@ -276,6 +276,22 @@ python -m eval.security_demo
 
 Результаты и ограничения описаны в паспорте проекта
 
+## Выпуск и rollback
+
+Запуск итогового pipeline:
+
+```bash
+python -m pipeline.run --dataset eval_v2 --prompt candidate_v3 --model qwen2.5:3b --run-name qwen_candidate_v3_eval_v2
+```
+
+Возврат к ранее опубликованной версии:
+
+```bash
+python -m pipeline.rollback --run-name RELEASE_NAME
+```
+
+Rollback доступен только для ранее опубликованных версий. Успешная публикация и rollback проверяются автоматически на изолированных тестовых конфигурациях
+
 ## Документация
 
 - [Паспорт проекта](project_passport.md)

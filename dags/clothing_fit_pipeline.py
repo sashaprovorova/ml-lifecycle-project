@@ -25,17 +25,17 @@ with DAG(
     max_active_runs=1,
     tags=["llm", "mlops", "clothing-fit"],
     params={
-        "dataset": Param("eval_v1", enum=["eval_v1"]),
+        "dataset": Param("eval_v2", enum=["eval_v1", "eval_v2"]),
         "prompt_version": Param(
-            "candidate",
-            enum=["baseline", "candidate", "candidate_v2"]
+            "candidate_v3",
+            enum=["baseline", "candidate", "candidate_v2", "candidate_v3"]
         ),
         "model": Param(
             "qwen2.5:3b",
             enum=["qwen2.5:3b", "llama3.2:latest", "llama3:latest"]
         ),
         "run_name": Param(
-            "qwen_candidate_airflow",
+            "qwen_candidate_v3_airflow",
             type="string",
             pattern="^[a-zA-Z0-9_-]+$"
         )
