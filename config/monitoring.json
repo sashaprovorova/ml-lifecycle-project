@@ -1,0 +1,6 @@
+{
+  "p95_latency_max": 5.0,
+  "server_error_rate_max": 0.05,
+  "distribution_shift_max": 0.2,
+  "min_requests": 20
+}

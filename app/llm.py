@@ -65,7 +65,7 @@ def build_prompt(review_text, prompt_version):
     return template.format(review_text=review_text)
 
 
-def classify_review(review_text, prompt_version="baseline", model=OLLAMA_MODEL):
+def classify_review_with_metadata(review_text, prompt_version="baseline", model=OLLAMA_MODEL):
     if not review_text.strip() or len(review_text) > 2000:
         raise ValueError("Invalid review text")
     prompt = build_prompt(review_text, prompt_version)
@@ -80,4 +80,10 @@ def classify_review(review_text, prompt_version="baseline", model=OLLAMA_MODEL):
     if prediction not in LABELS:
         raise RuntimeError(f"Unexpected model output: {prediction}")
 
+    return prediction, {
+        "prompt_tokens": result.get("prompt_eval_count"),
+        "completion_tokens": result.get("eval_count")}
+
+def classify_review(review_text, prompt_version="baseline", model=OLLAMA_MODEL):
+    prediction, _=classify_review_with_metadata(review_text, prompt_version, model)
     return prediction

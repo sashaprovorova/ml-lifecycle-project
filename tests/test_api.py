@@ -46,8 +46,8 @@ def test_version(client):
 
 
 def test_predict(client, monkeypatch):
-    mock_classify = Mock(return_value="small")
-    monkeypatch.setattr(main, "classify_review", mock_classify)
+    mock_classify = Mock(return_value=("small", { "prompt_tokens": 120, "completion_tokens": 4}))
+    monkeypatch.setattr(main, "classify_review_with_metadata", mock_classify)
     review="The dress was too tight."
     response=client.post("/predict", json={"review_text": review})
     assert response.status_code==200
@@ -75,7 +75,7 @@ def test_predict(client, monkeypatch):
 ])
 def test_invalid_input(client, monkeypatch, payload):
     mock_classify = Mock()
-    monkeypatch.setattr(main, "classify_review", mock_classify)
+    monkeypatch.setattr(main,"classify_review_with_metadata", mock_classify)
     response = client.post("/predict", json=payload)
     assert response.status_code==422
     assert response.json()["request_id"]==response.headers["X-Request-ID"]
@@ -88,7 +88,7 @@ def test_invalid_input(client, monkeypatch, payload):
     (RuntimeError("Unexpected model output"), 502)
 ])
 def test_model_errors(client, monkeypatch, error, expected_status):
-    monkeypatch.setattr(main, "classify_review", Mock(side_effect=error))
+    monkeypatch.setattr(main, "classify_review_with_metadata", Mock(side_effect=error))
     response = client.post("/predict", json={"review_text": "Example review"})
     assert response.status_code == expected_status
 
@@ -96,7 +96,7 @@ def test_model_errors(client, monkeypatch, error, expected_status):
 def test_production_blocked(client, monkeypatch):
     monkeypatch.setattr(main, "APP_MODE", "production")
     mock_classify=Mock()
-    monkeypatch.setattr(main, "classify_review", mock_classify)
+    monkeypatch.setattr(main, "classify_review_with_metadata", mock_classify)
     response = client.post("/predict", json={"review_text": "Example review"})
     assert response.status_code==503
     mock_classify.assert_not_called()

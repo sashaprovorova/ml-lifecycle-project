@@ -33,7 +33,7 @@ jobs:
         run: python -m pip check
 
       - name: Check Python syntax
-        run: python -m compileall -q app eval pipeline tests dags
+        run: python -m compileall -q app eval pipeline tests dags monitoring
 
       - name: Run tests
         run: python -m pytest tests/ -v
