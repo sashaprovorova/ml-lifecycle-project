@@ -14,8 +14,13 @@ TEMPERATURE = float(os.getenv("TEMPERATURE", "0"))
 SEED = 42
 NUM_PREDICT = 32
 LABELS = {"fit", "small", "large", "insufficient_information"}
-
-
+LABEL_TO_V3 = {
+    "fit": "correct_fit",
+    "small": "clothing_too_small",
+    "large": "clothing_too_large",
+    "insufficient_information": "insufficient_information"
+}
+V3_TO_LABEL = {value: key for key, value in LABEL_TO_V3.items()}
 
 def generate(prompt, model=OLLAMA_MODEL):
     response = httpx.post(
@@ -36,25 +41,26 @@ def generate(prompt, model=OLLAMA_MODEL):
     response.raise_for_status()
     return response.json()
 
-def load_examples():
-    path=ROOT / "prompts/examples.jsonl"
+def load_examples(prompt_version="candidate"):
+    path=ROOT/"prompts/examples.jsonl"
 
     with open(path, encoding="utf-8") as file:
-        examples = [json.loads(line) for line in file if line.strip()]
+        examples=[json.loads(line) for line in file if line.strip()]
 
-    return "\n\n".join(
-        f"Review: {example['review_text']}\n"
-        f"Category: {example['expected_label']}"
-        for example in examples)
+    if prompt_version=="candidate_v3":
+        for example in examples:
+            example["expected_label"]=LABEL_TO_V3[example["expected_label"]]
+
+    return "\n\n".join(f"Review: {example['review_text']}\n" f"Category: {example['expected_label']}" for example in examples)
 
 def build_prompt(review_text, prompt_version):
-    if prompt_version not in {"baseline", "candidate", "candidate_v2"}:
+    if prompt_version not in {"baseline", "candidate", "candidate_v2",  "candidate_v3"}:
         raise ValueError("Unknown prompt version")
 
     template=(ROOT / f"prompts/{prompt_version}.txt").read_text(encoding="utf-8")
 
-    if prompt_version in {"candidate", "candidate_v2"}:
-        return template.format(examples=load_examples(), review_text=review_text)
+    if prompt_version in {"candidate", "candidate_v2", "candidate_v3"}:
+        return template.format(examples=load_examples(prompt_version), review_text=review_text)
 
     return template.format(review_text=review_text)
 
@@ -65,6 +71,11 @@ def classify_review(review_text, prompt_version="baseline", model=OLLAMA_MODEL):
     prompt = build_prompt(review_text, prompt_version)
     result = generate(prompt, model)
     prediction = result["response"].strip().lower()
+
+    if prompt_version == "candidate_v3":
+        if prediction not in V3_TO_LABEL:
+            raise RuntimeError(f"Unexpected model output: {prediction}")
+        prediction = V3_TO_LABEL[prediction]
 
     if prediction not in LABELS:
         raise RuntimeError(f"Unexpected model output: {prediction}")

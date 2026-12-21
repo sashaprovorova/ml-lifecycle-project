@@ -180,8 +180,8 @@ def evaluate_with_tracking(dataset, prompt_version, model, run_name):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
-    parser.add_argument("--dataset", choices=["dev", "eval_v1"], default="dev")
-    parser.add_argument("--prompt", choices=["baseline", "candidate", "candidate_v2"], default="baseline")
+    parser.add_argument("--dataset", choices=["dev", "eval_v1", "eval_v2"], default="dev")
+    parser.add_argument("--prompt", choices=["baseline", "candidate", "candidate_v2", "candidate_v3"], default="baseline")
     parser.add_argument("--model", default=OLLAMA_MODEL)
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--track", action="store_true")
