@@ -131,6 +131,38 @@ Pipeline выполняет подготовку данных, оценку ка
 
 Критерии выпуска: [quality_gate.json](config/quality_gate.json)
 
+## Apache Airflow
+
+Airflow устанавливается в отдельное окружение
+
+```bash
+conda create -n ml-airflow python=3.11 -y
+conda activate ml-airflow
+python -m pip install -r requirements-airflow.txt --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.11.txt"
+```
+
+Перед запуском Airflow из корневой директории проекта:
+
+```bash
+conda activate ml-lifecycle
+export PROJECT_PYTHON="$(python -c 'import sys; print(sys.executable)')"
+conda activate ml-airflow
+export AIRFLOW_HOME="$PWD/.airflow"
+export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
+export AIRFLOW__API__PORT=8090
+export AIRFLOW__API__HOST=127.0.0.1
+export AIRFLOW__CORE__PARALLELISM=2
+export AIRFLOW__DAG_PROCESSOR__PARSING_PROCESSES=1
+airflow standalone
+```
+
+Интерфейс Airflow: [http://127.0.0.1:8090](http://127.0.0.1:8090)
+
+Для выполнения pipeline необходимо запустить Ollama и MLflow, после чего выбрать DAG clothing_fit_pipeline и нажать Trigger
+
+Повторный запуск с теми же параметрами использует существующие результаты оценки
+
 ## Документация
 
 - [Паспорт проекта](project_passport.md)

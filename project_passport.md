@@ -360,7 +360,42 @@ MLflow Run ID: b1cf35c6d9764eaaaf068413463736ad
 
 ### Apache Airflow
 
-Интеграция pipeline с Apache Airflow планируется на следующем этапе
+Версия Apache Airflow: 3.4.1
+
+Airflow установлен в отдельном Conda-окружении ml-airflow для предотвращения конфликтов зависимостей
+
+DAG: [clothing_fit_pipeline.py](dags/clothing_fit_pipeline.py).
+
+Реализован граф задач:
+
+prepare → evaluate → validate → publish
+
+Запуск выполняется вручную с возможностью выбора датасета, модели, версии промпта и имени эксперимента
+
+### Результаты тестирования DAG
+
+Дата выполнения: 21.12.2026
+
+| Этап     | Первый запуск   | Повторный запуск |
+| -------- | --------------- | ---------------- |
+| Prepare  | Success         | Success          |
+| Evaluate | Success         | Success          |
+| Validate | Failed          | Failed           |
+| Publish  | Upstream failed | Upstream failed  |
+| Время, с | 23.4            | 12.2             |
+
+При повторном запуске подтверждено повторное использование результатов оценки. В логах задачи evaluate зафиксировано сообщение Reusing existing evaluation
+
+Время выполнения повторного запуска сократилось на 47.9%
+
+Публикация заблокирована в обоих запусках в соответствии с установленными критериями качества
+
+### Артефакты Airflow
+
+- [Метаданные подготовки](artifacts/prepared/qwen_candidate_airflow.json)
+- [Метрики качества](artifacts/qwen_candidate_airflow/metrics.json)
+- [Результаты валидации](artifacts/qwen_candidate_airflow/validation.json)
+- [Метаданные MLflow](artifacts/qwen_candidate_airflow/mlflow_run.json)
 
 ## 8. API, Docker и CI
 

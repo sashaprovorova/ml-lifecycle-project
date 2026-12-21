@@ -1,0 +1,35 @@
+{
+    "run_id": "b2c40003b907445fb80335799df48055",
+    "experiment_id": "1",
+    "run_name": "qwen_candidate_airflow",
+    "parameters": {
+        "model": "qwen2.5:3b",
+        "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "prompt_version": "candidate",
+        "dataset": "eval_v1",
+        "temperature": "0.0",
+        "seed": "42",
+        "num_predict": "32",
+        "timeout": "120.0"
+    },
+    "tags": {
+        "mlflow.user": "aleksandraprovorova",
+        "mlflow.source.name": "-c",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.runName": "qwen_candidate_airflow",
+        "git_commit": "551cf40219d54fb178f096a7b8109747d87ee69f",
+        "git_dirty": "True",
+        "git_source_dirty": "True",
+        "dataset_hash": "62827ffcca7c72473943cee72318ab235fe544dd11bbc4e12016367cb4dde707",
+        "prompt_hash": "ad29847eb6393afac39690d5998b43f88f9414201b2765e1177a38083e155468",
+        "python_version": "3.11.18",
+        "examples_hash": "25b8940d58d00fa71c4251dba2ab24275607f5577a032ee7fb9556d174a28bd6"
+    },
+    "metrics": {
+        "accuracy": 0.5555555555555556,
+        "macro_f1": 0.5857142857142856,
+        "invalid_input_pass_rate": 1.0,
+        "mean_latency_seconds": 0.4228333333333334,
+        "total_cases": 20.0
+    }
+}
